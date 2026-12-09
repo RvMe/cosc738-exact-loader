@@ -1,0 +1,12 @@
+variant,tier,logical_equal,input_equal,target_equal,n_diff_logical,n_diff_input,n_diff_target,n_samples,max_abs_diff_input,target_mismatch_voxels,deterministic,tier_reason
+b0,T1,True,True,True,0,0,0,96,0.0,0,True,all chained digests identical
+b1,T1,True,True,True,0,0,0,96,0.0,0,True,all chained digests identical
+b2,T1,True,True,True,0,0,0,96,0.0,0,True,all chained digests identical
+b3,T1,True,True,True,0,0,0,96,0.0,0,True,all chained digests identical
+b3fma,T1,True,True,True,0,0,0,96,0.0,0,True,all chained digests identical
+p1,T1,True,True,True,0,0,0,96,0.0,0,True,all chained digests identical
+p1f32,T3,True,False,True,0,96,0,96,0.0001671910285949707,0,True,input max |d| = 0.000167 > 1e-6 on 16 dumped samples
+p3,T1,True,True,True,0,0,0,96,0.0,0,True,all chained digests identical
+p4,T1,True,True,True,0,0,0,96,0.0,0,True,all chained digests identical
+combo,T1,True,True,True,0,0,0,96,0.0,0,True,all chained digests identical
+combo32,T3,True,False,True,0,96,0,96,0.0001671910285949707,0,True,input max |d| = 0.000167 > 1e-6 on 16 dumped samples

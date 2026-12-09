@@ -1,0 +1,4 @@
+# Raw results are checksummed byte for byte (results/raw/MANIFEST.sha256): never convert line endings.
+results/raw/** -text
+results/tables/** -text
+report/key_numbers.json -text

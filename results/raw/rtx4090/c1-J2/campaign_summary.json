@@ -1,0 +1,691 @@
+{
+ "job": "J2",
+ "smoke": false,
+ "started_utc": "2026-11-14T10:24:59+00:00",
+ "budget_s": 2400.0,
+ "seed": 17,
+ "windows_dir": "/data/lab/staging/cosc738-windows-v1",
+ "out": "/data/lab/runs/cosc738-c1-J2/output",
+ "work": "/data/lab/runs/cosc738-c1-J2",
+ "argv": [
+  "--job",
+  "J2",
+  "--windows",
+  "/data/lab/staging/cosc738-windows-v1"
+ ],
+ "only": null,
+ "host": {
+  "node": "lab-rtx4090",
+  "platform": "Linux-6.11.0-26-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "executable": "/data/lab/envs/lab-env/bin/python",
+  "cpu_count": 32,
+  "env": {
+   "OMP_NUM_THREADS": "4",
+   "MKL_NUM_THREADS": "4",
+   "CUDA_VISIBLE_DEVICES": "GPU-REDACTED",
+   "LAB_CODE_DIR": "/data/lab/staging/cosc738-code-campaign-v2",
+   "LAB_RUN_DIR": "/data/lab/runs/cosc738-c1-J2",
+   "LAB_OUTPUT_DIR": "/data/lab/runs/cosc738-c1-J2/output"
+  },
+  "nvidia_driver": [
+   "535.309.01"
+  ],
+  "gpus_at_start": [
+   {
+    "index": "0",
+    "uuid": "GPU-REDACTED",
+    "util_pct": "0",
+    "mem_used_mib": "1",
+    "mem_total_mib": "24564"
+   }
+  ],
+  "loadavg": [
+   3.44775390625,
+   3.70947265625,
+   4.76025390625
+  ],
+  "torch": "2.9.0+cu126",
+  "torch_cuda": "12.6",
+  "numpy": "2.2.6",
+  "code": {
+   "code_dir": "/data/lab/staging/cosc738-code-campaign-v2",
+   "stage_id": "cosc738-code-campaign-v2",
+   "git_commit": null,
+   "staged_from_head": [
+    "commit: 62bea1ad706d4788700163c12a96c00ce2f1f5ac",
+    "tree: exact files of the commit (no uncommitted changes)",
+    "stage_id: cosc738-code-campaign-v2"
+   ]
+  }
+ },
+ "one_time": {
+  "omp_build": {
+   "cmd": [
+    "/data/lab/envs/lab-env/bin/python",
+    "/data/lab/staging/cosc738-code-campaign-v2/scripts/build_omp.py",
+    "--out",
+    "/data/lab/runs/cosc738-c1-J2/omp_build"
+   ],
+   "exit_code": 0,
+   "timed_out": false,
+   "wall_s": 0.21443151496350765
+  },
+  "hu_cache_build": {
+   "cmd": [
+    "/data/lab/envs/lab-env/bin/python",
+    "-m",
+    "exactload.cache_build",
+    "--windows",
+    "/data/lab/staging/cosc738-windows-v1",
+    "--out",
+    "/data/lab/runs/cosc738-c1-J2/hu_cache"
+   ],
+   "exit_code": 0,
+   "timed_out": false,
+   "wall_s": 14.903722784016281,
+   "cache_report": {
+    "build_wall_s": 13.923814601264894,
+    "bytes": 916566500,
+    "n_files": 890,
+    "n_windows": 890
+   }
+  }
+ },
+ "invocations": [
+  {
+   "name": "thr_b0",
+   "group": "throughput",
+   "variant": "b0",
+   "args": [
+    "--variant",
+    "b0",
+    "--mode",
+    "throughput",
+    "--cache",
+    "warm",
+    "--precision",
+    "bf16",
+    "--updates",
+    "200",
+    "--warmup",
+    "20",
+    "--reps",
+    "3",
+    "--seed",
+    "17"
+   ],
+   "cmd": [
+    "-m",
+    "exactload.bench",
+    "--variant",
+    "b0",
+    "--mode",
+    "throughput",
+    "--cache",
+    "warm",
+    "--precision",
+    "bf16",
+    "--updates",
+    "200",
+    "--warmup",
+    "20",
+    "--reps",
+    "3",
+    "--seed",
+    "17",
+    "--windows",
+    "/data/lab/staging/cosc738-windows-v1",
+    "--out",
+    "/data/lab/runs/cosc738-c1-J2/output/runs/thr_b0"
+   ],
+   "gpu_before": [
+    {
+     "index": "0",
+     "uuid": "GPU-REDACTED",
+     "util_pct": "5",
+     "mem_used_mib": "1",
+     "mem_total_mib": "24564"
+    }
+   ],
+   "started_utc": "2026-11-14T10:25:15+00:00",
+   "exit_code": 0,
+   "timed_out": false,
+   "wall_s": 250.54508383804932,
+   "gpu_after": [
+    {
+     "index": "0",
+     "uuid": "GPU-REDACTED",
+     "util_pct": "1",
+     "mem_used_mib": "1",
+     "mem_total_mib": "24564"
+    }
+   ],
+   "result": {
+    "p50_median_across_reps_s": 0.3681299714371562,
+    "p95_median_across_reps_s": 0.38390502796974035,
+    "p50_per_rep_s": [
+     0.3681299714371562,
+     0.3663068402092904,
+     0.3705633180215955
+    ],
+    "p95_per_rep_s": [
+     0.38390502796974035,
+     0.3812443087575957,
+     0.3846151429926976
+    ],
+    "measured_run_wall_s_per_rep": [
+     73.5746285058558,
+     73.44024516781792,
+     74.00570231163874
+    ],
+    "cache_mode": "warm",
+    "digests_identical_across_reps": true,
+    "peak_gpu_mem_allocated_bytes": 933820928,
+    "drain_s_per_rep": [
+     4.683481529355049e-05,
+     5.5196695029735565e-05,
+     4.2098574340343475e-05
+    ]
+   }
+  },
+  {
+   "name": "thr_b1",
+   "group": "throughput",
+   "variant": "b1",
+   "args": [
+    "--variant",
+    "b1",
+    "--mode",
+    "throughput",
+    "--cache",
+    "warm",
+    "--precision",
+    "bf16",
+    "--updates",
+    "200",
+    "--warmup",
+    "20",
+    "--reps",
+    "3",
+    "--seed",
+    "17"
+   ],
+   "cmd": [
+    "-m",
+    "exactload.bench",
+    "--variant",
+    "b1",
+    "--mode",
+    "throughput",
+    "--cache",
+    "warm",
+    "--precision",
+    "bf16",
+    "--updates",
+    "200",
+    "--warmup",
+    "20",
+    "--reps",
+    "3",
+    "--seed",
+    "17",
+    "--windows",
+    "/data/lab/staging/cosc738-windows-v1",
+    "--out",
+    "/data/lab/runs/cosc738-c1-J2/output/runs/thr_b1",
+    "--hu-cache",
+    "/data/lab/runs/cosc738-c1-J2/hu_cache"
+   ],
+   "gpu_before": [
+    {
+     "index": "0",
+     "uuid": "GPU-REDACTED",
+     "util_pct": "1",
+     "mem_used_mib": "1",
+     "mem_total_mib": "24564"
+    }
+   ],
+   "started_utc": "2026-11-14T10:29:25+00:00",
+   "exit_code": 0,
+   "timed_out": false,
+   "wall_s": 173.2291907737963,
+   "gpu_after": [
+    {
+     "index": "0",
+     "uuid": "GPU-REDACTED",
+     "util_pct": "0",
+     "mem_used_mib": "1",
+     "mem_total_mib": "24564"
+    }
+   ],
+   "result": {
+    "p50_median_across_reps_s": 0.2511619683355093,
+    "p95_median_across_reps_s": 0.26362261371687057,
+    "p50_per_rep_s": [
+     0.2503237319178879,
+     0.2511619683355093,
+     0.2526157961692661
+    ],
+    "p95_per_rep_s": [
+     0.26428755244705826,
+     0.260920201218687,
+     0.26362261371687057
+    ],
+    "measured_run_wall_s_per_rep": [
+     50.30990250594914,
+     50.241906120907515,
+     50.44892718596384
+    ],
+    "cache_mode": "warm",
+    "digests_identical_across_reps": true,
+    "peak_gpu_mem_allocated_bytes": 932513792,
+    "drain_s_per_rep": [
+     4.023592919111252e-05,
+     4.929676651954651e-05,
+     4.1386112570762634e-05
+    ]
+   }
+  },
+  {
+   "name": "thr_b2",
+   "group": "throughput",
+   "variant": "b2",
+   "args": [
+    "--variant",
+    "b2",
+    "--mode",
+    "throughput",
+    "--cache",
+    "warm",
+    "--precision",
+    "bf16",
+    "--updates",
+    "200",
+    "--warmup",
+    "20",
+    "--reps",
+    "3",
+    "--seed",
+    "17"
+   ],
+   "cmd": [
+    "-m",
+    "exactload.bench",
+    "--variant",
+    "b2",
+    "--mode",
+    "throughput",
+    "--cache",
+    "warm",
+    "--precision",
+    "bf16",
+    "--updates",
+    "200",
+    "--warmup",
+    "20",
+    "--reps",
+    "3",
+    "--seed",
+    "17",
+    "--windows",
+    "/data/lab/staging/cosc738-windows-v1",
+    "--out",
+    "/data/lab/runs/cosc738-c1-J2/output/runs/thr_b2"
+   ],
+   "gpu_before": [
+    {
+     "index": "0",
+     "uuid": "GPU-REDACTED",
+     "util_pct": "0",
+     "mem_used_mib": "1",
+     "mem_total_mib": "24564"
+    }
+   ],
+   "started_utc": "2026-11-14T10:32:19+00:00",
+   "exit_code": 0,
+   "timed_out": false,
+   "wall_s": 140.15469847805798,
+   "gpu_after": [
+    {
+     "index": "0",
+     "uuid": "GPU-REDACTED",
+     "util_pct": "16",
+     "mem_used_mib": "1",
+     "mem_total_mib": "24564"
+    }
+   ],
+   "result": {
+    "p50_median_across_reps_s": 0.20048675872385502,
+    "p95_median_across_reps_s": 0.20616146586835385,
+    "p50_per_rep_s": [
+     0.20096101029776037,
+     0.20048675872385502,
+     0.19975897995755076
+    ],
+    "p95_per_rep_s": [
+     0.20616146586835385,
+     0.20630761026404798,
+     0.2056228297529742
+    ],
+    "measured_run_wall_s_per_rep": [
+     40.20516335219145,
+     40.13244225317612,
+     40.02169181825593
+    ],
+    "cache_mode": "warm",
+    "digests_identical_across_reps": true,
+    "peak_gpu_mem_allocated_bytes": 1062670336,
+    "drain_s_per_rep": [
+     3.876909613609314e-05,
+     4.916312173008919e-05,
+     5.784397944808006e-05
+    ]
+   }
+  },
+  {
+   "name": "thr_b3",
+   "group": "throughput",
+   "variant": "b3",
+   "args": [
+    "--variant",
+    "b3",
+    "--mode",
+    "throughput",
+    "--cache",
+    "warm",
+    "--precision",
+    "bf16",
+    "--updates",
+    "200",
+    "--warmup",
+    "20",
+    "--reps",
+    "3",
+    "--seed",
+    "17"
+   ],
+   "cmd": [
+    "-m",
+    "exactload.bench",
+    "--variant",
+    "b3",
+    "--mode",
+    "throughput",
+    "--cache",
+    "warm",
+    "--precision",
+    "bf16",
+    "--updates",
+    "200",
+    "--warmup",
+    "20",
+    "--reps",
+    "3",
+    "--seed",
+    "17",
+    "--windows",
+    "/data/lab/staging/cosc738-windows-v1",
+    "--out",
+    "/data/lab/runs/cosc738-c1-J2/output/runs/thr_b3"
+   ],
+   "gpu_before": [
+    {
+     "index": "0",
+     "uuid": "GPU-REDACTED",
+     "util_pct": "16",
+     "mem_used_mib": "1",
+     "mem_total_mib": "24564"
+    }
+   ],
+   "started_utc": "2026-11-14T10:34:39+00:00",
+   "exit_code": 0,
+   "timed_out": false,
+   "wall_s": 179.40919236466289,
+   "gpu_after": [
+    {
+     "index": "0",
+     "uuid": "GPU-REDACTED",
+     "util_pct": "0",
+     "mem_used_mib": "1",
+     "mem_total_mib": "24564"
+    }
+   ],
+   "result": {
+    "p50_median_across_reps_s": 0.2602423634380102,
+    "p95_median_across_reps_s": 0.2713398571824655,
+    "p50_per_rep_s": [
+     0.26152508542872965,
+     0.2601456625852734,
+     0.2602423634380102
+    ],
+    "p95_per_rep_s": [
+     0.2718339911196381,
+     0.2713398571824655,
+     0.2706747319782153
+    ],
+    "measured_run_wall_s_per_rep": [
+     52.21837852103636,
+     52.13403060939163,
+     51.957723528146744
+    ],
+    "cache_mode": "warm",
+    "digests_identical_across_reps": true,
+    "peak_gpu_mem_allocated_bytes": 932513792,
+    "drain_s_per_rep": [
+     4.3590087443590164e-05,
+     3.8282014429569244e-05,
+     3.4594908356666565e-05
+    ]
+   }
+  },
+  {
+   "name": "thr_b3fma",
+   "group": "throughput",
+   "variant": "b3fma",
+   "args": [
+    "--variant",
+    "b3fma",
+    "--mode",
+    "throughput",
+    "--cache",
+    "warm",
+    "--precision",
+    "bf16",
+    "--updates",
+    "200",
+    "--warmup",
+    "20",
+    "--reps",
+    "3",
+    "--seed",
+    "17"
+   ],
+   "cmd": [
+    "-m",
+    "exactload.bench",
+    "--variant",
+    "b3fma",
+    "--mode",
+    "throughput",
+    "--cache",
+    "warm",
+    "--precision",
+    "bf16",
+    "--updates",
+    "200",
+    "--warmup",
+    "20",
+    "--reps",
+    "3",
+    "--seed",
+    "17",
+    "--windows",
+    "/data/lab/staging/cosc738-windows-v1",
+    "--out",
+    "/data/lab/runs/cosc738-c1-J2/output/runs/thr_b3fma"
+   ],
+   "gpu_before": [
+    {
+     "index": "0",
+     "uuid": "GPU-REDACTED",
+     "util_pct": "0",
+     "mem_used_mib": "1",
+     "mem_total_mib": "24564"
+    }
+   ],
+   "started_utc": "2026-11-14T10:37:38+00:00",
+   "exit_code": 0,
+   "timed_out": false,
+   "wall_s": 179.52859805803746,
+   "gpu_after": [
+    {
+     "index": "0",
+     "uuid": "GPU-REDACTED",
+     "util_pct": "0",
+     "mem_used_mib": "1",
+     "mem_total_mib": "24564"
+    }
+   ],
+   "result": {
+    "p50_median_across_reps_s": 0.25980548397637904,
+    "p95_median_across_reps_s": 0.27144771453458816,
+    "p50_per_rep_s": [
+     0.2592211742885411,
+     0.25980548397637904,
+     0.2624986139126122
+    ],
+    "p95_per_rep_s": [
+     0.27005277827847746,
+     0.27144771453458816,
+     0.27240708300378175
+    ],
+    "measured_run_wall_s_per_rep": [
+     51.90408187219873,
+     52.051600497215986,
+     52.38595195394009
+    ],
+    "cache_mode": "warm",
+    "digests_identical_across_reps": true,
+    "peak_gpu_mem_allocated_bytes": 932513792,
+    "drain_s_per_rep": [
+     5.213730037212372e-05,
+     3.4117139875888824e-05,
+     4.03430312871933e-05
+    ]
+   }
+  },
+  {
+   "name": "thr_p1",
+   "group": "throughput",
+   "variant": "p1",
+   "args": [
+    "--variant",
+    "p1",
+    "--mode",
+    "throughput",
+    "--cache",
+    "warm",
+    "--precision",
+    "bf16",
+    "--updates",
+    "200",
+    "--warmup",
+    "20",
+    "--reps",
+    "3",
+    "--seed",
+    "17"
+   ],
+   "cmd": [
+    "-m",
+    "exactload.bench",
+    "--variant",
+    "p1",
+    "--mode",
+    "throughput",
+    "--cache",
+    "warm",
+    "--precision",
+    "bf16",
+    "--updates",
+    "200",
+    "--warmup",
+    "20",
+    "--reps",
+    "3",
+    "--seed",
+    "17",
+    "--windows",
+    "/data/lab/staging/cosc738-windows-v1",
+    "--out",
+    "/data/lab/runs/cosc738-c1-J2/output/runs/thr_p1"
+   ],
+   "gpu_before": [
+    {
+     "index": "0",
+     "uuid": "GPU-REDACTED",
+     "util_pct": "0",
+     "mem_used_mib": "1",
+     "mem_total_mib": "24564"
+    }
+   ],
+   "started_utc": "2026-11-14T10:40:38+00:00",
+   "exit_code": 0,
+   "timed_out": false,
+   "wall_s": 155.36206128727645,
+   "gpu_after": [
+    {
+     "index": "0",
+     "uuid": "GPU-REDACTED",
+     "util_pct": "0",
+     "mem_used_mib": "1",
+     "mem_total_mib": "24564"
+    }
+   ],
+   "result": {
+    "p50_median_across_reps_s": 0.223832453135401,
+    "p95_median_across_reps_s": 0.22639276252593846,
+    "p50_per_rep_s": [
+     0.223832453135401,
+     0.22347999108023942,
+     0.22384266159497201
+    ],
+    "p95_per_rep_s": [
+     0.22625702116638421,
+     0.22639276252593846,
+     0.2266144428169355
+    ],
+    "measured_run_wall_s_per_rep": [
+     44.75761406309903,
+     44.724893503822386,
+     44.747516110073775
+    ],
+    "cache_mode": "warm",
+    "digests_identical_across_reps": true,
+    "peak_gpu_mem_allocated_bytes": 927401984,
+    "drain_s_per_rep": [
+     3.925478085875511e-05,
+     4.237191751599312e-05,
+     4.106806591153145e-05
+    ]
+   }
+  }
+ ],
+ "skipped": [],
+ "compare": {},
+ "finished": true,
+ "failed": [],
+ "all_ok": true,
+ "finished_utc": "2026-11-14T10:43:13+00:00",
+ "total_wall_s": 1094.207976940088,
+ "gpus_at_end": [
+  {
+   "index": "0",
+   "uuid": "GPU-REDACTED",
+   "util_pct": "0",
+   "mem_used_mib": "1",
+   "mem_total_mib": "24564"
+  }
+ ]
+}

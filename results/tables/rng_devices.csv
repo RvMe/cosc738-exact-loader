@@ -1,0 +1,4 @@
+device,gpu,cc,sm_count,max_threads_per_sm
+rtx3060,NVIDIA GeForce RTX 3060 Laptop GPU,8.6,30,1536
+rtx4090,NVIDIA GeForce RTX 4090,8.9,128,1536
+h200,NVIDIA H200,9.0,132,2048

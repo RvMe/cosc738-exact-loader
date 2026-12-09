@@ -1,0 +1,174 @@
+START_UTC=2026-11-15T16:47:21Z
+madar-h200
+Sun Nov 15 20:47:21 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.95.05              Driver Version: 580.95.05      CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H200                    Off |   00000000:CB:00.0 Off |                    0 |
+| N/A   43C    P0             79W /  700W |       0MiB / 143771MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+name, uuid, driver_version
+NVIDIA H200, GPU-REDACTED, 580.95.05
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 57 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  64
+On-line CPU(s) list:                     0-63
+Vendor ID:                               GenuineIntel
+Model name:                              INTEL(R) XEON(R) PLATINUM 8562Y+
+CPU family:                              6
+Model:                                   207
+Thread(s) per core:                      1
+Core(s) per socket:                      32
+Socket(s):                               2
+Stepping:                                2
+CPU(s) scaling MHz:                      92%
+CPU max MHz:                             4100.0000
+CPU min MHz:                             800.0000
+BogoMIPS:                                5600.00
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cat_l2 cdp_l3 cdp_l2 ssbd mba ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb intel_pt avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local split_lock_detect avx_vnni avx512_bf16 wbnoinvd dtherm ida arat pln pts hfi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq la57 rdpid bus_lock_detect cldemote movdiri movdir64b enqcmd fsrm md_clear serialize tsxldtrk pconfig arch_lbr ibt amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities
+L1d cache:                               3 MiB (64 instances)
+L1i cache:                               2 MiB (64 instances)
+L2 cache:                                128 MiB (64 instances)
+L3 cache:                                120 MiB (2 instances)
+NUMA node(s):                            4
+NUMA node0 CPU(s):                       0-15
+NUMA node1 CPU(s):                       16-31
+NUMA node2 CPU(s):                       32-47
+NUMA node3 CPU(s):                       48-63
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; RSB filling; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsx async abort:           Not affected
+ldd (GNU libc) 2.34
+Python 3.13.5
+filelock==4.2.10
+fsspec==2026.9.0
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+mpmath==1.3.0
+networkx==3.7
+numpy==2.2.6
+nvidia-cublas-cu12==12.6.4.1
+nvidia-cuda-cupti-cu12==12.6.80
+nvidia-cuda-nvrtc-cu12==12.6.77
+nvidia-cuda-runtime-cu12==12.6.77
+nvidia-cudnn-cu12==9.10.2.21
+nvidia-cufft-cu12==11.3.0.4
+nvidia-cufile-cu12==1.11.1.6
+nvidia-curand-cu12==10.3.7.77
+nvidia-cusolver-cu12==11.7.1.2
+nvidia-cusparse-cu12==12.5.4.2
+nvidia-cusparselt-cu12==0.7.1
+nvidia-nccl-cu12==2.27.5
+nvidia-nvjitlink-cu12==12.6.85
+nvidia-nvshmem-cu12==3.3.20
+nvidia-nvtx-cu12==12.6.77
+pillow==11.3.0
+psutil==7.0.0
+scipy==1.15.3
+setuptools==84.2.1
+simpleitk==2.5.2
+sympy==1.14.0
+torch==2.9.0+cu126
+triton==3.5.0
+typing_extensions==4.16.0
+4045753a33fb406a36d1a40ff284e95db61e6c6b
+[xdevice] NVIDIA H200 sm=132 samples=16 probe==build_sample: True -> /home/user/cosc738/runs/M1/output/h200.json
+[xdevice] NVIDIA H200 sm=132 samples=16 probe==build_sample: True -> /home/user/cosc738/runs/M1/output/port_h200.json
+[rng] NVIDIA H200 sm=132 -> /home/user/cosc738/runs/M1/output/rng_h200.json
+[rng] NVIDIA H200 sm=132 -> /home/user/cosc738/runs/M1/output/rng_edges_h200.json
+[bench] repetition 1/2 (fresh process)
+[bench] repetition 2/2 (fresh process)
+{
+ "variant": "b0",
+ "mode": "throughput",
+ "precision": "fp32det",
+ "cache_mode": "warm",
+ "reps": 2,
+ "updates": 10,
+ "warmup": 2,
+ "p50_per_rep_s": [
+  0.9068554232362658,
+  0.907154829474166
+ ],
+ "p95_per_rep_s": [
+  0.9137253561988473,
+  0.9178106133826077
+ ],
+ "p50_median_across_reps_s": 0.9070051263552159,
+ "p95_median_across_reps_s": 0.9157679847907275,
+ "peak_gpu_mem_allocated_bytes": 1418411520,
+ "drain_s_per_rep": [
+  0.0001005358062684536,
+  0.00010032393038272858
+ ],
+ "digests_identical_across_reps": true,
+ "micro_batch": 2,
+ "samples_per_window": 64,
+ "measured_run_wall_s_per_rep": [
+  9.059103634674102,
+  9.035247426014394
+ ]
+}
+digests identical across reps: True
+[bench] repetition 1/2 (fresh process)
+[bench] repetition 2/2 (fresh process)
+{
+ "variant": "b0",
+ "mode": "throughput",
+ "precision": "fp32det",
+ "cache_mode": "warm",
+ "reps": 2,
+ "updates": 10,
+ "warmup": 2,
+ "p50_per_rep_s": [
+  0.8915159781463444,
+  0.8901376549620181
+ ],
+ "p95_per_rep_s": [
+  0.917211330588907,
+  0.9133447806583718
+ ],
+ "p50_median_across_reps_s": 0.8908268165541813,
+ "p95_median_across_reps_s": 0.9152780556236394,
+ "peak_gpu_mem_allocated_bytes": 1418411520,
+ "drain_s_per_rep": [
+  0.00010857870802283287,
+  0.00010230997577309608
+ ],
+ "digests_identical_across_reps": true,
+ "micro_batch": 2,
+ "samples_per_window": 64,
+ "measured_run_wall_s_per_rep": [
+  8.926953186746687,
+  8.926277193240821
+ ]
+}
+digests identical across reps: True
+END_UTC=2026-11-15T16:48:52Z

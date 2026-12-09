@@ -1,0 +1,142 @@
+\documentclass[conference]{IEEEtran}
+% COSC738 final report. Build: latexmk -pdf main.tex  (figures from scripts/make_figures.py)
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{siunitx}
+\sisetup{group-separator={,},group-minimum-digits=4}
+\usepackage[hidelinks]{hyperref}
+
+% Placeholders that must be resolved before submission are printed in red.
+\newcommand{\pend}[1]{\textcolor{red}{[#1]}}
+
+\begin{document}
+
+\title{Bit-Exact Acceleration of a Vessel-Centred\\3D CCTA Training Input Pipeline}
+
+\author{
+\IEEEauthorblockN{Rui Hu}
+\IEEEauthorblockA{Department of Computer Science\\
+Khalifa University of Science and Technology\\
+Abu Dhabi, UAE}
+\and
+\IEEEauthorblockN{Ibrahim (Abe) M. Elfadel}
+\IEEEauthorblockA{Department of Computer and Information Engineering\\
+Khalifa University of Science and Technology\\
+Abu Dhabi, UAE}
+}
+
+\maketitle
+
+\begin{abstract}
+Audited medical-imaging studies record a hash of every model input, so a faster data loader may replace the reference loader only if it reproduces the input stream bit for bit. We study this constraint on a curved-planar-reformation pipeline that feeds a 3D residual U-Net with vessel-centred windows of coronary CT angiography, built on public data only. On an RTX~4090 host the serial reference loader spends \SI{190}{ms} of a \SI{368}{ms} training update on data preparation. We define three exactness tiers checked with chained SHA-256 digests, implement three baselines and three proposals, and compose them. A batched float64 grid on the GPU, a producer thread on its own CUDA stream and deferred hashing together reach \SI{171}{ms} per update ($2.15\times$, 99\% of the Amdahl bound set by \SI{169}{ms} of compute; $2.44\times$ on an H200, where the bound is reached), and every input, target and, over 2000 updates, every weight stays bit-identical. Float32 grids save no measurable time and lose bit-exactness. Across GPUs the only non-portable step is seeded GPU noise: PyTorch caps the launch grid of its random kernels at the number of resident threads, so a 102,400-element draw differs between an RTX~3060 and an RTX~4090 but not between an RTX~4090 and an H200, as the caps predict. Drawing the same noise in 8192-element chunks makes the stream bit-identical across all three GPUs at no measurable cost. A one-parameter overlap model predicts 26 of 28 held-out configurations within 5\% and, with the same parameter, all six H200 configurations within 7\%.
+\end{abstract}
+
+\begin{IEEEkeywords}
+data loading, reproducibility, bit-exactness, GPU preprocessing, CUDA streams, medical imaging
+\end{IEEEkeywords}
+
+\section{Introduction}
+Training data for 3D medical-imaging models is usually prepared on the fly: volumes are cropped, resampled, augmented and normalised for every sample. In our coronary CT angiography (CCTA) studies, each sample is a curved planar reformation (CPR) along a coronary centreline, rendered in four views and four Hounsfield-unit (HU) windows, and the SHA-256 of every model input is logged. The log lets a later experiment prove that it saw the same data as an earlier one. It also means the loader is part of the experimental contract: a faster loader is acceptable only with evidence that it produces the same bytes.
+
+The loader is also the bottleneck. In the research pipeline, preparation takes about \SI{0.35}{s} of a \SI{0.59}{s} (p95) update on an H200, and one study of 34 training runs occupies an RTX~4090 for about 37 hours. The shared host forbids shared memory, so PyTorch's multiprocess workers are unavailable; threads, CUDA streams and GPU kernels are what remains.
+
+This project rebuilds that pipeline on public data and asks how much of the preparation time can be removed without changing a single bit of the sample stream. Our contributions are:
+\begin{itemize}
+\item An exactness contract with three tiers, checked by chained SHA-256 digests over logical records, inputs and targets, and applied to eleven loader configurations (Sec.~\ref{sec:contract}).
+\item A composed loader that reaches $2.15\times$ at tier T1, verified end to end over 2000 updates including the trained weights (Sec.~\ref{sec:speed}).
+\item An exact test of the cause of cross-GPU drift of seeded GPU noise in PyTorch, which an issue thread had suggested~\cite{pytorch84234}: the edge measured on three GPUs, a prediction for the H200 that held, and a chunked noise recipe that is bit-identical across GPUs (Sec.~\ref{sec:xgpu}).
+\item A measured overlap cost model, fitted on one run and validated on 28 held-out configurations and on an H200 (Sec.~\ref{sec:model}).
+\end{itemize}
+Code, raw results and a notebook that regenerates every table and figure are public at \url{https://github.com/RvMe/cosc738-exact-loader}.
+
+\section{Related work}
+General input pipelines raise throughput through GPU decoding and augmentation (DALI~\cite{nvidia_dali}), parallel and cached dataflow (tf.data~\cite{murray2021tfdata}), compact storage formats (FFCV~\cite{leclerc2023ffcv}), and coordinated caching that removes data stalls (CoorDL~\cite{mohan2021datastalls}). Medical toolkits such as MONAI~\cite{cardoso2022monai} and cuCIM~\cite{rapidsai_cucim} provide cached datasets and GPU image operations. These systems target speed; none treats bit-identity of the sample stream as a contract to be certified. Plumber~\cite{kuchnik2022plumber} models the resource use of a pipeline to tune its parallelism, prefetching and caching; our overlap model is simpler and serves to explain and predict measured speedups. Work on training determinism shows that tooling choices alone change results~\cite{zhuang2022randomness,summers2021nondeterminism}. PyTorch~\cite{paszke2019pytorch} offers deterministic algorithms on one device, and its CUDA generator uses the counter-based Philox generator~\cite{salmon2011philox}, which is reproducible in parallel by design. Seeded GPU draws nevertheless differ between GPU models~\cite{pytorch84234,pytorchforum219976}; the workarounds discussed there draw on the CPU or store the values, and one comment attributes the drift to a capped launch grid~\cite{pytorch84234}. We test that explanation exactly and remove the drift on the GPU.
+
+\section{Workload and exactness contract}\label{sec:contract}
+\subsection{Data and per-sample recipe}
+We use 50 cases of the public ImageCAS volumes~\cite{zeng2023imagecas} with ImageCAS-X reference centrelines~\cite{bransby2026imagecasx}. Every centreline path is resampled at \SI{0.5}{mm} with rotation-minimising frames~\cite{wang2008rmf} and cut into 890 windows of 64 cross-sections; each window stores an int16 region of interest of the native volume. For each scheduled sample the recipe (i)~builds a float64 CPR grid of $64\times40\times40$ points at two viewing angles and converts it to float32 sampling coordinates; (ii)~resamples the HU volume with \texttt{grid\_sample} on the GPU; (iii)~for half of the slots, blends one to three Gaussian lesions defined in world space, in the style of CORA~\cite{hao2026cora}, using a float64 weight field; (iv)~augments each of four views (two angles $\times$ two strengths) with a gain, an offset and seeded Gaussian noise drawn with \texttt{torch.randn} on the GPU; and (v)~maps the HU values to the four published CORA windows. An update consumes eight samples (input $4\times4\times64\times40\times40$ float32 each) in micro-batches of two through a 3D residual U-Net with BF16 autocast; equivalence runs use FP32 with deterministic algorithms. All random choices derive from NumPy seed sequences and per-view generator seeds fixed by the schedule, so every loader sees the same work.
+
+\subsection{Exactness tiers}
+Each sample yields three SHA-256 digests: of its canonical logical record (window, slot, lesion and augmentation parameters, seeds), of its input bytes and of its target bytes. A run chains them, $H_k=\mathrm{SHA256}(H_{k-1}\,\|\,d_k)$. A variant is \textbf{T1} if all three chained digests equal those of the serial reference B0 at the same seed; \textbf{T2} if logical and target digests are equal, every input differs from B0 by at most $10^{-6}$ after windowing, and two repeated runs agree; and \textbf{T3} otherwise. A tier tool checks the run settings (schedule digest, configuration hash, recipe options) before comparing, so two runs with different settings are reported as invalid rather than as different.
+
+\section{Loader variants}
+\textbf{B0} is the serial reference: per sample, a NumPy float64 grid on the CPU, host-to-device copies, GPU resampling and augmentation, and an immediate device-to-host copy plus SHA-256 inside the training loop. \textbf{B1} caches the resampled HU of every window on disk (\SI{917}{MB}, built in \SI{13.9}{s}). \textbf{B2} runs the per-sample work on a pool of four threads, two updates ahead; the threads use the default CUDA stream. \textbf{B3} builds the grid in OpenMP C with FMA contraction disabled (\textbf{b3fma}: allowed). \textbf{P1} builds the grids and lesion weights of all samples and angles of an update in one batched float64 GPU pass (\textbf{p1f32}: float32). Its grid matches NumPy bit for bit because it uses separate float64 products and sums in the association order of NumPy's \texttt{einsum}, probed at start-up; its lesion weight uses the GPU's float64 \texttt{exp}, whose last-bit differences from NumPy only the float32 cast absorbs. \textbf{P3} moves preparation to one producer thread with its own CUDA stream, one update ahead, handing batches over with a CUDA event and \texttt{record\_stream}. \textbf{P4} defers hashing: one pinned asynchronous copy per update on a copy stream, hashed by a background thread. \textbf{combo} composes P1, P3 and P4 (\textbf{combo32} with float32 grids). Every variant implements the same recipe; a variant is a point in a small option space (grid backend, cache, prefetch, hashing), not a separate code path. The fused-augmentation proposal P2 was dropped by the priority rule fixed before measurement.
+
+\section{Experimental setup}
+Timing runs use one RTX~4090 (24\,GB) of a shared lab host with an Intel i9-14900KF, Linux (glibc~2.39), PyTorch~2.9.0 with CUDA~12.6 and NumPy~2.2.6, four OpenMP threads. The cross-GPU checks add an RTX~3060 Laptop GPU (Windows~11) and one H200 on KU's Madar cluster, a shared Slurm node with an Intel Xeon Platinum 8562Y+ (8 cores allocated), glibc~2.34 and Python~3.13 with the same PyTorch and NumPy versions. Throughput mode runs 20 warm-up and 200 measured updates in each of three processes and reports the median of the per-process p50; an update ends when the training stream is synchronised, so work already queued on a side stream for the next update is not charged. Attribution mode synchronises at every step to time it; it is used only for the breakdown and the cost-model inputs. Window files are in the page cache unless stated.
+
+\section{Results}
+\subsection{Where the time goes}
+Fig.~\ref{fig:steps} breaks down a B0 update: \SI{169}{ms} of compute (forward, backward, optimiser), \SI{190}{ms} of preparation and \SI{7}{ms} of untimed loop work. The float64 grid alone takes \SI{96}{ms}; hashing (\SI{37}{ms}) and the lesion field (\SI{34}{ms}) follow. If all preparation were hidden, the update would take the compute time, which bounds the speedup at $368/169=2.18\times$ (Amdahl~\cite{amdahl1967validity}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_steps.pdf}
+\caption{Per-step time of one update for the serial variants on the RTX~4090 (attribution mode, median over 40 updates).}
+\label{fig:steps}
+\end{figure}
+
+\subsection{Speed and exactness}\label{sec:speed}
+Fig.~\ref{fig:throughput} shows the update time of all eleven configurations. All are T1 except the two float32-grid variants, whose inputs differ from B0 by up to $1.7\times10^{-4}$ (T3, deterministic). The float32 grid saves \SI{1}{ms} over the float64 GPU grid: once the grid runs on the GPU, its precision no longer matters for speed. Moving the grid off the CPU matters a lot: OpenMP (B3) cuts the grid step from 96 to \SI{4.9}{ms}, and P1 removes the grid, lesion and most copy time, but both stay serial with the \SI{31}{ms} hash. The disk cache B1 is slower than recomputing on the GPU (251 vs \SI{224}{ms}) and costs storage and build time. P4 alone gains little, because hashing then overlaps with CPU preparation that still blocks the training thread. The composition is what reaches the bound: combo takes \SI{171.1}{ms} per update ($2.15\times$, 98.8\% of the bound), \SI{2}{ms} above the compute time. A profiler trace on the RTX~3060 shows the same from the GPU side: kernels run during 56\% of a B0 update and 92\% of a combo update, and the producer's kernels on their own stream take only \SI{11}{ms} per update. Allowing FMA contraction in the OpenMP grid (b3fma) changes neither the digests nor the speed. In an end-to-end check, B0 and combo trained the same model for 2000 updates in FP32 deterministic mode: the chained digests of all \num{16000} samples, the loss of every update, and the final weights and optimiser state were identical, and combo finished in \SI{601}{s} instead of \SI{967}{s}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_throughput.pdf}
+\caption{Median update time on the RTX~4090 and the H200 (bars; whiskers: range over three processes), speedup over B0 on the same GPU, and exactness tier; dashed lines: compute time of an update on each GPU.}
+\label{fig:throughput}
+\end{figure}
+
+\subsection{Portability across GPUs}\label{sec:xgpu}
+Running the B0 recipe on the RTX~3060 and the RTX~4090 gives identical logical records and targets, but all 96 compared inputs differ (Table~\ref{tab:xgpu}). A stage-by-stage probe localises the difference to the GPU noise; the grid, the resampled HU and the lesion blend agree. The cause, as suggested in~\cite{pytorch84234}, is in PyTorch's random kernels: they launch $\lceil n/256\rceil$ blocks of 256 threads, capped at $\text{SMs}\times\text{threads per SM}/256$ blocks, and each thread draws from its own Philox subsequence. Below the cap, element $i$ receives the first value of subsequence $i$ on every GPU; above it, threads loop over several elements and the assignment depends on the GPU. A sweep of element counts confirms the edge exactly: draws agree up to $n=\num{46080}=30\times1536$, the cap of the RTX~3060, and differ from \num{46081} on. The edges reported for an RTX~3090 against an A100 and for an A100 against an H100~\cite{pytorchforum219976}, \num{125952} and \num{221184}, also equal the smaller cap of each pair ($82\times1536$ and $108\times2048$). A view holds \num{102400} elements, above that cap and below those of the RTX~4090 (\num{196608}) and the H200 ($132\times2048=\num{270336}$). The caps therefore predict that the B0 recipe is bit-identical on the RTX~4090 and the H200, and it is: all chained digests agree (T1), and the sweep on the H200 matches the RTX~4090 up to $n=\num{196608}$ and differs from \num{196609} on.
+
+The portable recipe fills each view's noise in chunks of 8192 elements with successive draws from the same generator; it is identical on any GPU whose cap is at least 8192, and with one chunk it reduces to B0. It is a recipe change, so its reference is B0 with the same chunking; under it all variants keep their tiers, and every cross-GPU comparison becomes T1 (Table~\ref{tab:xgpu}). It adds \SI{1.9}{ms} per update to augmentation in attribution mode and no measurable time in throughput mode (B0 $-0.4\%$, combo $+0.1\%$). One host-dependent step remains: the float64 lesion weight, computed by NumPy on the CPU, differs in the last bits between every pair of hosts, including the two Linux hosts that run the same NumPy wheel. We attribute this to NumPy's CPU-dispatched vector kernels (the Xeon supports AVX-512, the i9 does not). The float32 cast absorbed every such difference in our samples, but this is not guaranteed.
+
+\begin{table}[t]
+\caption{Cross-GPU comparison of the B0 loader (96 samples, FP32 deterministic)}
+\label{tab:xgpu}
+\centering
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Recipe & GPUs & Inputs diff. & Targets diff. & Tier\\
+\midrule
+B0 noise & 4090 vs 3060 & 96/96 & 0/96 & T3\\
+B0 noise & 4090 vs H200 & 0/96 & 0/96 & T1\\
+B0 noise & H200 vs 3060 & 96/96 & 0/96 & T3\\
+\midrule
+Portable & 4090 vs 3060 & 0/96 & 0/96 & T1\\
+Portable & 4090 vs H200 & 0/96 & 0/96 & T1\\
+Portable & H200 vs 3060 & 0/96 & 0/96 & T1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cost model}\label{sec:model}
+Attribution runs give, per update, the compute $C$, the preparation $P$, its hashing part $H$ and the untimed loop work $U$. A configuration is a main-thread item $S$ and helper items $O_i$ that run concurrently (producer stream, hash thread, prefetch workers). We predict
+\begin{equation}
+T=M+\beta\Bigl(S+\textstyle\sum_i O_i-M\Bigr),\quad M=\max(S,O_1,\dots,O_n),
+\end{equation}
+where $\beta=0$ is perfect overlap and $\beta=1$ no overlap. Serial variants have $S=C+P+U$; P4 has $S=C+P-H+U$ and $O=H$; P3 has $S=C$ and $O=P+U$; B2 with $k$ threads splits $P+U$ into $k$ items; combo uses the P1 terms with $O=\{P-H+U,\,H\}$. We fit $\beta=0.159$ on P3 alone. On the other 28 configurations, including cold page cache, other micro-batch sizes and window lengths, deeper prefetch and runs on another day, the median error is 1.2\% and 26 are within 5\% (Fig.~\ref{fig:model}). The model fails for B2 with two threads ($-16.5\%$). We attribute the gap to B2's use of the default stream: each blocking copy of a worker waits behind the queued training kernels, and with only two workers this stall is no longer hidden. We did not verify this mechanism with a trace. The value of $\beta$ implied by each configuration also separates the overlap types: 0.03 for combo, whose producer does little CPU work, 0.16 for P3 and B2, and 0.26 for P4, whose hash thread competes with the CPU-heavy main thread.
+
+On the H200 we measured two attribution runs and six configurations and kept $\beta$ from the RTX~4090. All predictions are within 6.9\% (median 5.5\%), all too high, and they rank the six configurations in the measured order. The serial B0 prediction is itself 5\% high, because the attribution run on the shared node was slower than the throughput runs. The terms also explain a placement result. The H200 computes an update only 4\% faster than the RTX~4090 (162 vs \SI{169}{ms}) because the model is small, while its host builds the float64 grid more slowly (132 vs \SI{96}{ms}). B0 is therefore 8\% slower on the H200 (396 vs \SI{368}{ms}), whereas combo, which hides the CPU work, is 5\% faster (162 vs \SI{171}{ms}) and reaches the H200's compute time.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_cost_model.pdf}
+\caption{Predicted versus measured update time on the RTX~4090 (star: the calibration run) and the H200 (same $\beta$, H200 attribution terms); band: $\pm5\%$.}
+\label{fig:model}
+\end{figure}
+
+\section{Limitations}
+Each GPU type was measured on one host; the lab host is shared with research jobs on its other GPU, and the H200 node with other users' jobs (it also ran Python~3.13 instead of 3.12). T1 for the GPU lesion weight (P1, combo) and across hosts rests on float64 library functions agreeing after the float32 cast; it held for every tested sample, including the \num{16000} of the end-to-end run, but is not proven. B2 is the natural thread-based loader; a variant that gives each worker its own stream would be stronger and was not measured. The cost model uses a single empirical overlap constant and assumes compute independent of the micro-batch size. Fused augmentation (P2) and multiprocess workers are outside the measured set. The data are 50 public cases with synthetic lesions; model accuracy is not a goal here.
+
+\section{Conclusion}
+For this CCTA pipeline, overlap and batching recover 99\% of the Amdahl bound while keeping the sample stream, and even the trained weights, bit-identical. Lower precision buys nothing once the work is on the GPU. Bit-exactness across GPUs needs one more design rule, which is to draw seeded GPU noise in chunks no larger than the smallest launch-grid cap.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

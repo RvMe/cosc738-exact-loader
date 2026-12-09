@@ -1,0 +1,25 @@
+# Packages that the table, figure, notebook and test scripts import in addition to the core
+# measurement environment (requirements-lock.txt). Versions are those of the Python 3.12.16
+# environment in which the committed tables, figures and notebook were regenerated.
+#
+# Table, cost-model and figure scripts (scripts/build_tables.py, cost_model.py, make_figures.py)
+# need only numpy and matplotlib; they do not import torch, so this file alone is enough to
+# regenerate results/tables and report/figures without a GPU:
+#
+#   python -m pip install -r requirements-analysis.txt
+#
+# On top of the core lock file (same Python, same numpy) it adds the notebook and test tools:
+#
+#   python -m pip install -r requirements-lock.txt -r requirements-analysis.txt
+#
+# Transitive dependencies of these packages (jupyter_core, ipython, fonttools, ...) are left to
+# the resolver. The committed tables are byte-identical under numpy 2.2.6 (measurement host) and
+# numpy 2.5.4 (the environment listed below).
+numpy==2.2.6             # same pin as requirements-lock.txt
+matplotlib==3.11.2       # scripts/make_figures.py
+pandas==3.1.1            # notebooks/reproduce.ipynb
+pytest==9.2.0            # python -m pytest
+nbformat==5.11.1         # tests/test_make_figures.py (notebook test)
+nbclient==0.11.0         # tests/test_make_figures.py (notebook test)
+ipykernel==7.4.0         # kernel for the notebook and its test
+nbconvert==7.17.2        # jupyter nbconvert --execute notebooks/reproduce.ipynb

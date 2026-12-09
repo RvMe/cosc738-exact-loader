@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "action": "Fetch",
+  "run_id": "cosc738-c1-X4",
+  "state": "succeeded",
+  "fetched_utc": "2026-11-15T14:00:40+00:00",
+  "artifacts": [
+    {
+      "remote_path": "runs/cosc738-c1-X4/output/port_rtx4090.json",
+      "size": 32303,
+      "sha256": "1a6224ef0e86a280aaa8a7112e8c9f8f13623a6cc81d51716a99942845cdd528"
+    },
+    {
+      "remote_path": "runs/cosc738-c1-X4/environment.json",
+      "size": 1815,
+      "sha256": "681433554f9ae3e15e8b1f35bc607f553dff98b54e10889beaf365e2c516f605"
+    },
+    {
+      "remote_path": "runs/cosc738-c1-X4/contract.json",
+      "size": 7035,
+      "sha256": "e28650e5239497226c2f78702f54c66496eff645146d738ed0a8a5248d43029c"
+    },
+    {
+      "remote_path": "runs/cosc738-c1-X4/state.json",
+      "size": 784,
+      "sha256": "08d187d0af62ff298bd30d0bd3be3121eeeae60a6572acc960a1a4355342b4c2"
+    }
+  ]
+}

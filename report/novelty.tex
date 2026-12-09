@@ -1,0 +1,76 @@
+\documentclass[10pt]{article}
+% COSC738 novelty statement. Build: latexmk -pdf novelty.tex  (uses refs.bib)
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[letterpaper,margin=0.75in]{geometry}
+\usepackage{booktabs,tabularx,array}
+\usepackage{siunitx}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+\sisetup{group-separator={,},group-minimum-digits=4}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Novelty statement}\\[3pt]
+Bit-Exact Acceleration of a Vessel-Centred 3D CCTA Training Input Pipeline\\
+Rui Hu, COSC738 course project, Khalifa University of Science and Technology
+\end{center}
+
+\textbf{Extension in one sentence.} The project accelerates a 3D CCTA training loader under the requirement that the accelerated loader reproduce the reference sample stream bit for bit, certifies this with chained SHA-256 digests, finds and removes the one step that is not portable across GPUs, and explains the remaining speedup with a measured overlap model.
+
+\section*{Closest work and how this project differs}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}LL@{}}
+\toprule
+Closest work & What it does & Difference in this project\\
+\midrule
+NVIDIA DALI~\cite{nvidia_dali}, FFCV~\cite{leclerc2023ffcv}, tf.data~\cite{murray2021tfdata}, CoorDL~\cite{mohan2021datastalls}
+& Faster input pipelines through GPU operators, compact storage and compiled CPU pipelines, parallel dataflow, and coordinated caching. Success is measured as throughput and model accuracy.
+& The reference recipe is fixed and the acceptance test is equality of every input, target and logical record with the serial reference (tier T1), checked per sample. A faster variant that changes the bytes (float32 grids, \num{1.7e-4} max.\ input difference) is reported as T3 and not adopted.\\
+\addlinespace
+Plumber~\cite{kuchnik2022plumber}
+& Traces a tf.data pipeline and uses an analytical resource model to tune parallelism, prefetching and caching.
+& The cost model here is narrower: one overlap parameter, fitted on one run, validated on 28 other configurations (median error 1.2\%, 26 within 5\%) and transferred unchanged to an H200 (all six within 7\%). It explains the result; it does not tune.\\
+\addlinespace
+MONAI~\cite{cardoso2022monai} (\texttt{CacheDataset}, \texttt{ToDeviced}, \texttt{ThreadDataLoader}), cuCIM~\cite{rapidsai_cucim}
+& Medical-imaging datasets with GPU caching, GPU transforms and thread-based loading for GPU work; seeding utilities for reproducibility.
+& Thread prefetch (B2) is close in mechanism to a thread loader. The differences are the per-sample certification against a reference loader, a producer with its own CUDA stream and event hand-off (P3), deferred hashing on a copy stream (P4), and a batched float64 grid (P1), composed and checked together.\\
+\addlinespace
+Determinism studies~\cite{zhuang2022randomness,summers2021nondeterminism}, PyTorch deterministic mode~\cite{paszke2019pytorch}
+& Show that tooling and nondeterministic kernels change training results; make one device deterministic.
+& The object is the input stream rather than training numerics. Over 2000 FP32 updates the composed loader and the reference give identical chained digests, identical losses and identical final weights.\\
+\addlinespace
+PyTorch issue 84234~\cite{pytorch84234} and forum thread~\cite{pytorchforum219976}
+& Report that seeded GPU random draws differ between GPU models. Maintainers do not provide cross-device reproducibility; suggested workarounds draw on the CPU or store the values. A comment (Sep.\ 2026) attributes the drift to a launch grid capped at SMs $\times$ threads per SM.
+& Not a discovery of the cause. The project tests it exactly: draws agree up to \num{46080} elements between an RTX~3060 and an RTX~4090 and differ from \num{46081}; the caps predicted that the reference recipe is bit-identical on an RTX~4090 and an H200, and it was. A chunked draw (8192 elements per call) stays on the GPU, makes all three GPU pairs T1, and costs no measurable time.\\
+\addlinespace
+CORA~\cite{hao2026cora}
+& Coronary disease assessment from CCTA with pathology-centred synthesis and representation learning.
+& Supplies the style of the synthetic lesions and the HU windows. No CORA code is used (the repository has no licence); loader speed and exactness are not CORA's subject.\\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\section*{What is new}
+\begin{enumerate}\itemsep1pt
+\item \textbf{An exactness contract for loader acceleration.} Three tiers (T1 identical chained digests of logical records, inputs and targets; T2 inputs within $10^{-6}$ and deterministic; T3 otherwise) and a settings check that reports mismatched runs as invalid. Applied to eleven configurations: all T1 except the two float32-grid variants.
+\item \textbf{Acceleration with no loss of exactness.} The composed loader (batched float64 GPU grid, producer stream, deferred hashing) takes \SI{171}{ms} per update against \SI{368}{ms} for the reference on an RTX~4090 ($2.15\times$, 98.8\% of the Amdahl bound) and \SI{162}{ms} against \SI{396}{ms} on an H200 ($2.44\times$, at the compute time). Lower precision bought no time.
+\item \textbf{Cross-GPU portability, measured and fixed.} Stage-by-stage digests isolate seeded GPU noise as the only GPU-dependent step; the chunked recipe makes the stream identical on three GPUs. One host-dependent step remains (a float64 CPU weight that differs in the last bits between CPUs) and is absorbed by the float32 cast in every tested sample, which is stated as a limitation rather than a guarantee.
+\item \textbf{A validated overlap model} that also explains a placement result: B0 is 8\% slower on the H200 than on the RTX~4090 because the H200 host builds the grid more slowly, while the composed loader is 5\% faster.
+\end{enumerate}
+
+\section*{What is not new}
+GPU preprocessing, prefetch threads, CUDA streams and events, pinned asynchronous copies, OpenMP and caching are standard techniques; the counter-based Philox generator~\cite{salmon2011philox}, the Amdahl bound~\cite{amdahl1967validity} and overlap models are known. The contribution is their composition under a certified bit-exact contract, the measurements that support it, and the portable recipe.
+
+\section*{Evidence}
+Report Sections III to VI; tables in \texttt{results/tables} (\texttt{tiers.csv}, \texttt{e2e.csv}, \texttt{xgpu\_tiers.csv}, \texttt{rng\_edges.csv}, \texttt{cost\_model.csv}), rebuilt from the checksummed raw data in \texttt{results/raw} by \texttt{notebooks/reproduce.ipynb}.
+
+\footnotesize
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

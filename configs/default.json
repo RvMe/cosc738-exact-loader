@@ -1,0 +1,81 @@
+{
+  "design_version": "v1",
+  "data": {
+    "min_path_mm": 32.0,
+    "path_step_mm": 0.5,
+    "window_len": 64,
+    "window_stride": 32,
+    "roi_pad_voxels": 2,
+    "alignment_min_median_hu": 200.0,
+    "conventions_in_order": ["LPS", "RAS"]
+  },
+  "grid": {
+    "size": 40,
+    "offset_step_mm": 0.5,
+    "angles_deg": [0.0, 30.0],
+    "fill_hu": -1024.0
+  },
+  "lesion": {
+    "n_blobs": [1, 3],
+    "sigma_mm": [0.7, 2.0],
+    "path_index": [8, 56],
+    "radius_mm": [0.0, 1.5],
+    "calcified_prob": 0.5,
+    "calcified_hu": [800.0, 1500.0],
+    "soft_hu": [30.0, 90.0],
+    "mask_threshold": 0.5
+  },
+  "augment": {
+    "strengths": ["weak", "strong"],
+    "weak": {"gain": [0.95, 1.05], "offset_hu": [-20.0, 20.0], "noise_sigma_hu": [0.0, 10.0]},
+    "strong": {"gain": [0.90, 1.10], "offset_hu": [-40.0, 40.0], "noise_sigma_hu": [0.0, 20.0]}
+  },
+  "windowing": {
+    "channels": ["fat", "soft_tissue", "angiographic", "calcification"],
+    "centre_width_hu": {
+      "fat": [-100.0, 140.0],
+      "soft_tissue": [50.0, 400.0],
+      "angiographic": [350.0, 700.0],
+      "calcification": [500.0, 2000.0]
+    }
+  },
+  "schedule": {
+    "run_seed": 17,
+    "samples_per_update": 8,
+    "lesion_slots": 4,
+    "micro_batch_samples": 2
+  },
+  "model": {
+    "type": "residual_unet3d",
+    "in_channels": 4,
+    "out_channels": 1,
+    "features": [16, 32, 64, 128],
+    "blocks": [1, 2, 2, 2],
+    "strides": [1, 2, 2, 2],
+    "norm": "instance",
+    "negative_slope": 0.01
+  },
+  "loss": {
+    "tversky_alpha": 0.1,
+    "tversky_beta": 0.9,
+    "tversky_smooth": 1.0,
+    "focal_gamma": 4.0
+  },
+  "optim": {
+    "name": "adamw",
+    "lr": 1e-4,
+    "weight_decay": 1e-5,
+    "grad_clip": 1.0
+  },
+  "precision": {
+    "bf16": {"autocast": true},
+    "fp32det": {
+      "autocast": false,
+      "tf32": false,
+      "cudnn_deterministic": true,
+      "deterministic_algorithms": true,
+      "cublas_workspace_config": ":4096:8"
+    }
+  },
+  "bench_defaults": {"warmup_updates": 20, "measured_updates": 200, "repetitions": 3, "seed": 17}
+}

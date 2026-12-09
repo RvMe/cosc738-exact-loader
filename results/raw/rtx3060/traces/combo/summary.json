@@ -1,0 +1,53 @@
+{
+ "variant": "combo",
+ "mode": "throughput",
+ "precision": "bf16",
+ "cache_mode": "warm",
+ "reps": 1,
+ "updates": 20,
+ "warmup": 10,
+ "p50_per_rep_s": [
+  0.8027488499999436
+ ],
+ "p95_per_rep_s": [
+  0.9787555050000379
+ ],
+ "p50_median_across_reps_s": 0.8027488499999436,
+ "p95_median_across_reps_s": 0.9787555050000379,
+ "peak_gpu_mem_allocated_bytes": 1162154496,
+ "drain_s_per_rep": [
+  0.00030220000007830095
+ ],
+ "digests_per_rep": [
+  {
+   "logical": "b9a2eee3a50310f5f421e7cd010e5867bcf825363433e7372ba825a7398de8e0",
+   "input": "3a23d64e9517fa7a72f04563cbf57710ccf50b847ad939afd9b83a1ba0b01aaf",
+   "target": "a9465e242140839e14648765b6a6a13418ddecf120f3b8a8e7a060531dc88695",
+   "n_samples": 240
+  }
+ ],
+ "digests_identical_across_reps": true,
+ "micro_batch": 2,
+ "samples_per_window": 64,
+ "measured_run_wall_s_per_rep": [
+  21.32380289999992
+ ],
+ "host_load_per_rep": [
+  {
+   "start": {
+    "utc_time": "2026-11-16T08:41:49+00:00",
+    "loadavg": null,
+    "cpu_percent": 54.3,
+    "cpu_percent_semantics": "0.2 s sample",
+    "psutil_cpu_count_logical": 16
+   },
+   "end": {
+    "utc_time": "2026-11-16T08:42:23+00:00",
+    "loadavg": null,
+    "cpu_percent": 74.0,
+    "cpu_percent_semantics": "mean since the start snapshot",
+    "psutil_cpu_count_logical": 16
+   }
+  }
+ ]
+}

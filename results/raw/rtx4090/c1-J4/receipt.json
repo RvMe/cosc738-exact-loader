@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "action": "Fetch",
+  "run_id": "cosc738-c1-J4",
+  "state": "succeeded",
+  "fetched_utc": "2026-11-14T11:09:14+00:00",
+  "artifacts": [
+    {
+      "remote_path": "runs/cosc738-c1-J4/output/campaign_summary.json",
+      "size": 27199,
+      "sha256": "a132146fcbbd936c5dd8d6ba37a373086590d0b407e140e02585b6b379185038"
+    },
+    {
+      "remote_path": "runs/cosc738-c1-J4/output/campaign_outputs.tar.gz",
+      "size": 2200346,
+      "sha256": "c210e7a9c1c522a8d4f8c395868c2b85dea3e3ee2b01013f8ecb44f4e41fcfd8"
+    },
+    {
+      "remote_path": "runs/cosc738-c1-J4/environment.json",
+      "size": 1815,
+      "sha256": "7bb1caec3075120712f86665f8442ae50d5f3800d8373b762ab9204d7477baea"
+    },
+    {
+      "remote_path": "runs/cosc738-c1-J4/contract.json",
+      "size": 6481,
+      "sha256": "4dd8c7f83edb4c4ecd450bb36a80098ebbbc4b9a58e4a476a2a51e8d6f015f29"
+    },
+    {
+      "remote_path": "runs/cosc738-c1-J4/state.json",
+      "size": 792,
+      "sha256": "9bec1bffe728ed3227382f5750dc59b241670f7a4ff39621c87f483c5f573724"
+    }
+  ]
+}

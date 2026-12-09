@@ -1,0 +1,79 @@
+{
+ "variant": "b0",
+ "mode": "throughput",
+ "precision": "fp32det",
+ "cache_mode": "warm",
+ "reps": 2,
+ "updates": 10,
+ "warmup": 2,
+ "p50_per_rep_s": [
+  2.3974693000200205,
+  2.3955846000026213
+ ],
+ "p95_per_rep_s": [
+  2.46051157500915,
+  15.150251704989909
+ ],
+ "p50_median_across_reps_s": 2.396526950011321,
+ "p95_median_across_reps_s": 8.80538163999953,
+ "peak_gpu_mem_allocated_bytes": 1419279872,
+ "drain_s_per_rep": [
+  8.549998165108263e-05,
+  8.680002065375447e-05
+ ],
+ "digests_per_rep": [
+  {
+   "logical": "26829aab7a5fe3c00504cc138161704e9560cc521acb4576cc92621955b4344a",
+   "input": "8c7b99745f50b5fe5e921eff1bb89ca3dee519a025859d558eec914a54f44edf",
+   "target": "906f19274c70986df80c7c5e2a912689a4a36a3e51ca69c1b7189a26baa72bc0",
+   "n_samples": 96
+  },
+  {
+   "logical": "26829aab7a5fe3c00504cc138161704e9560cc521acb4576cc92621955b4344a",
+   "input": "8c7b99745f50b5fe5e921eff1bb89ca3dee519a025859d558eec914a54f44edf",
+   "target": "906f19274c70986df80c7c5e2a912689a4a36a3e51ca69c1b7189a26baa72bc0",
+   "n_samples": 96
+  }
+ ],
+ "digests_identical_across_reps": true,
+ "micro_batch": 2,
+ "samples_per_window": 64,
+ "measured_run_wall_s_per_rep": [
+  23.977992199972505,
+  47.28916540002683
+ ],
+ "host_load_per_rep": [
+  {
+   "start": {
+    "utc_time": "2026-11-15T14:00:09+00:00",
+    "loadavg": null,
+    "cpu_percent": 17.9,
+    "cpu_percent_semantics": "0.2 s sample",
+    "psutil_cpu_count_logical": 16
+   },
+   "end": {
+    "utc_time": "2026-11-15T14:01:05+00:00",
+    "loadavg": null,
+    "cpu_percent": 35.4,
+    "cpu_percent_semantics": "mean since the start snapshot",
+    "psutil_cpu_count_logical": 16
+   }
+  },
+  {
+   "start": {
+    "utc_time": "2026-11-15T14:01:09+00:00",
+    "loadavg": null,
+    "cpu_percent": 9.4,
+    "cpu_percent_semantics": "0.2 s sample",
+    "psutil_cpu_count_logical": 16
+   },
+   "end": {
+    "utc_time": "2026-11-15T14:02:04+00:00",
+    "loadavg": null,
+    "cpu_percent": 32.5,
+    "cpu_percent_semantics": "mean since the start snapshot",
+    "psutil_cpu_count_logical": 16
+   }
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+JobID|JobName|Account|Partition|State|Submit|Start|End|Elapsed|ExitCode|NodeList|AllocTRES
+1619901|cosc738-M1-h200|account|gpu|COMPLETED|2026-11-15T20:13:16|2026-11-15T20:47:21|2026-11-15T20:48:52|00:01:31|0:0|madar-h200|billing=8,cpu=8,energy=306985,gres/gpu=1,mem=48G,node=1

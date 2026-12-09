@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "exactload"
+version = "0.1.0"
+description = "Exact-preserving 3D CCTA CPR loader acceleration (COSC738 course project)"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["numpy", "torch"]
+
+[project.optional-dependencies]
+prepare = ["SimpleITK", "scipy"]
+dev = ["pytest", "pandas", "matplotlib"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

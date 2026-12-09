@@ -1,0 +1,550 @@
+{
+ "attribution_total_ms": {
+  "b0": 358.6739688180387,
+  "b1": 249.70571417361498,
+  "b3": 256.7708895076066,
+  "p1": 218.50607660599053,
+  "p4": 327.72833993658423
+ },
+ "attribution_total_ms_h200": {
+  "b0": 410.8812815975398,
+  "p1": 229.40701921470463
+ },
+ "compute_floor_ms": {
+  "NVIDIA GeForce RTX 4090": 168.9978630747646,
+  "NVIDIA H200": 162.41728886961937
+ },
+ "cost_model": {
+  "amdahl": {
+   "C_ms": 168.9978630747646,
+   "b0_measured_ms": 368.1299714371562,
+   "bound_speedup": 2.178311398377242,
+   "combo_fraction_of_bound": 0.9875606283052345,
+   "combo_measured_ms": 171.12657008692622,
+   "combo_speedup": 2.151214573225883
+  },
+  "beta": 0.15859402652755727,
+  "calibration": {
+   "invocation": "thr_p3",
+   "job": "J3"
+  },
+  "max_abs_error_pct": 16.477394807134917,
+  "mean_abs_error_pct": 2.2635877243837856,
+  "median_abs_error_pct": 1.1895454781677923,
+  "n_predictions": 28,
+  "n_within_5pct": 26,
+  "worst": [
+   {
+    "error_pct": -16.477394807134917,
+    "invocation": "sweep_b2_threads2",
+    "job": "J4"
+   },
+   {
+    "error_pct": 5.8536118366208605,
+    "invocation": "sweep_combo_mb4",
+    "job": "J4"
+   },
+   {
+    "error_pct": 4.479624498526683,
+    "invocation": "thr_combo32",
+    "job": "J3"
+   },
+   {
+    "error_pct": 3.9437832243005486,
+    "invocation": "cold_combo",
+    "job": "J4"
+   },
+   {
+    "error_pct": 3.8844230233136634,
+    "invocation": "thr_combo",
+    "job": "J3"
+   }
+  ]
+ },
+ "e2e": {
+  "cand_p50_s": 0.3003868006635457,
+  "cand_variant": "combo",
+  "chained_digests_equal": true,
+  "loss_max_abs_diff": 0.0,
+  "precision": "fp32det",
+  "ref_p50_s": 0.48757382738403976,
+  "ref_variant": "b0",
+  "speedup": 1.6231533020325903,
+  "updates": 2000,
+  "verdict": "IDENTICAL",
+  "weights_equal_combined": true
+ },
+ "rng_edges": {
+  "cpu_randn/seed=0": {
+   "largest_n_equal": null,
+   "monotone": true,
+   "n_points": 13,
+   "smallest_n_unequal": 45824
+  },
+  "cpu_randn/seed=1099511627783": {
+   "largest_n_equal": null,
+   "monotone": true,
+   "n_points": 13,
+   "smallest_n_unequal": 45824
+  },
+  "cpu_randn/seed=17": {
+   "largest_n_equal": null,
+   "monotone": true,
+   "n_points": 13,
+   "smallest_n_unequal": 45824
+  },
+  "gpu_randn/seed=0": {
+   "largest_n_equal": 46080,
+   "monotone": true,
+   "n_points": 13,
+   "smallest_n_unequal": 46081
+  },
+  "gpu_randn/seed=1099511627783": {
+   "largest_n_equal": 46080,
+   "monotone": true,
+   "n_points": 13,
+   "smallest_n_unequal": 46081
+  },
+  "gpu_randn/seed=17": {
+   "largest_n_equal": 46080,
+   "monotone": true,
+   "n_points": 13,
+   "smallest_n_unequal": 46081
+  },
+  "np_normal/seed=0": {
+   "largest_n_equal": 270337,
+   "monotone": true,
+   "n_points": 13,
+   "smallest_n_unequal": null
+  },
+  "np_normal/seed=1099511627783": {
+   "largest_n_equal": 102400,
+   "monotone": true,
+   "n_points": 13,
+   "smallest_n_unequal": 196607
+  },
+  "np_normal/seed=17": {
+   "largest_n_equal": 47104,
+   "monotone": true,
+   "n_points": 13,
+   "smallest_n_unequal": 102400
+  }
+ },
+ "rng_edges_pairs": {
+  "h200-rtx3060": {
+   "cpu_randn/seed=0": {
+    "largest_n_equal": null,
+    "monotone": true,
+    "n_points": 13,
+    "smallest_n_unequal": 45824
+   },
+   "cpu_randn/seed=1099511627783": {
+    "largest_n_equal": null,
+    "monotone": true,
+    "n_points": 13,
+    "smallest_n_unequal": 45824
+   },
+   "cpu_randn/seed=17": {
+    "largest_n_equal": null,
+    "monotone": true,
+    "n_points": 13,
+    "smallest_n_unequal": 45824
+   },
+   "gpu_randn/seed=0": {
+    "largest_n_equal": 46080,
+    "monotone": true,
+    "n_points": 13,
+    "smallest_n_unequal": 46081
+   },
+   "gpu_randn/seed=1099511627783": {
+    "largest_n_equal": 46080,
+    "monotone": true,
+    "n_points": 13,
+    "smallest_n_unequal": 46081
+   },
+   "gpu_randn/seed=17": {
+    "largest_n_equal": 46080,
+    "monotone": true,
+    "n_points": 13,
+    "smallest_n_unequal": 46081
+   },
+   "np_normal/seed=0": {
+    "largest_n_equal": 270337,
+    "monotone": true,
+    "n_points": 13,
+    "smallest_n_unequal": null
+   },
+   "np_normal/seed=1099511627783": {
+    "largest_n_equal": 102400,
+    "monotone": true,
+    "n_points": 13,
+    "smallest_n_unequal": 196607
+   },
+   "np_normal/seed=17": {
+    "largest_n_equal": 47104,
+    "monotone": true,
+    "n_points": 13,
+    "smallest_n_unequal": 102400
+   }
+  },
+  "h200-rtx4090": {
+   "cpu_randn/seed=0": {
+    "largest_n_equal": 270337,
+    "monotone": true,
+    "n_points": 13,
+    "smallest_n_unequal": null
+   },
+   "cpu_randn/seed=1099511627783": {
+    "largest_n_equal": 270337,
+    "monotone": true,
+    "n_points": 13,
+    "smallest_n_unequal": null
+   },
+   "cpu_randn/seed=17": {
+    "largest_n_equal": 270337,
+    "monotone": true,
+    "n_points": 13,
+    "smallest_n_unequal": null
+   },
+   "gpu_randn/seed=0": {
+    "largest_n_equal": 196608,
+    "monotone": true,
+    "n_points": 13,
+    "smallest_n_unequal": 196609
+   },
+   "gpu_randn/seed=1099511627783": {
+    "largest_n_equal": 196608,
+    "monotone": true,
+    "n_points": 13,
+    "smallest_n_unequal": 196609
+   },
+   "gpu_randn/seed=17": {
+    "largest_n_equal": 196608,
+    "monotone": true,
+    "n_points": 13,
+    "smallest_n_unequal": 196609
+   },
+   "np_normal/seed=0": {
+    "largest_n_equal": 270337,
+    "monotone": true,
+    "n_points": 13,
+    "smallest_n_unequal": null
+   },
+   "np_normal/seed=1099511627783": {
+    "largest_n_equal": 270337,
+    "monotone": true,
+    "n_points": 13,
+    "smallest_n_unequal": null
+   },
+   "np_normal/seed=17": {
+    "largest_n_equal": 270337,
+    "monotone": true,
+    "n_points": 13,
+    "smallest_n_unequal": null
+   }
+  },
+  "rtx4090-rtx3060": {
+   "cpu_randn/seed=0": {
+    "largest_n_equal": null,
+    "monotone": true,
+    "n_points": 13,
+    "smallest_n_unequal": 45824
+   },
+   "cpu_randn/seed=1099511627783": {
+    "largest_n_equal": null,
+    "monotone": true,
+    "n_points": 13,
+    "smallest_n_unequal": 45824
+   },
+   "cpu_randn/seed=17": {
+    "largest_n_equal": null,
+    "monotone": true,
+    "n_points": 13,
+    "smallest_n_unequal": 45824
+   },
+   "gpu_randn/seed=0": {
+    "largest_n_equal": 46080,
+    "monotone": true,
+    "n_points": 13,
+    "smallest_n_unequal": 46081
+   },
+   "gpu_randn/seed=1099511627783": {
+    "largest_n_equal": 46080,
+    "monotone": true,
+    "n_points": 13,
+    "smallest_n_unequal": 46081
+   },
+   "gpu_randn/seed=17": {
+    "largest_n_equal": 46080,
+    "monotone": true,
+    "n_points": 13,
+    "smallest_n_unequal": 46081
+   },
+   "np_normal/seed=0": {
+    "largest_n_equal": 270337,
+    "monotone": true,
+    "n_points": 13,
+    "smallest_n_unequal": null
+   },
+   "np_normal/seed=1099511627783": {
+    "largest_n_equal": 102400,
+    "monotone": true,
+    "n_points": 13,
+    "smallest_n_unequal": 196607
+   },
+   "np_normal/seed=17": {
+    "largest_n_equal": 47104,
+    "monotone": true,
+    "n_points": 13,
+    "smallest_n_unequal": 102400
+   }
+  }
+ },
+ "throughput_main_runs": {
+  "NVIDIA GeForce RTX 4090": {
+   "b0": {
+    "invocation": "thr_b0",
+    "job": "J2",
+    "max_ms": 370.5633180215955,
+    "min_ms": 366.3068402092904,
+    "n_reps": 3,
+    "p50_ms": 368.1299714371562,
+    "speedup_vs_b0": 1.0
+   },
+   "b1": {
+    "invocation": "thr_b1",
+    "job": "J2",
+    "max_ms": 252.6157961692661,
+    "min_ms": 250.32373191788793,
+    "n_reps": 3,
+    "p50_ms": 251.1619683355093,
+    "speedup_vs_b0": 1.4657074631036404
+   },
+   "b2": {
+    "invocation": "thr_b2",
+    "job": "J2",
+    "max_ms": 200.96101029776037,
+    "min_ms": 199.75897995755076,
+    "n_reps": 3,
+    "p50_ms": 200.48675872385502,
+    "speedup_vs_b0": 1.8361809716531372
+   },
+   "b3": {
+    "invocation": "thr_b3",
+    "job": "J2",
+    "max_ms": 261.52508542872965,
+    "min_ms": 260.1456625852734,
+    "n_reps": 3,
+    "p50_ms": 260.2423634380102,
+    "speedup_vs_b0": 1.4145658937840258
+   },
+   "b3fma": {
+    "invocation": "thr_b3fma",
+    "job": "J2",
+    "max_ms": 262.4986139126122,
+    "min_ms": 259.2211742885411,
+    "n_reps": 3,
+    "p50_ms": 259.80548397637904,
+    "speedup_vs_b0": 1.4169445763917201
+   },
+   "combo": {
+    "invocation": "thr_combo",
+    "job": "J3",
+    "max_ms": 171.18290369398892,
+    "min_ms": 171.08673183247447,
+    "n_reps": 3,
+    "p50_ms": 171.12657008692622,
+    "speedup_vs_b0": 2.151214573225883
+   },
+   "combo32": {
+    "invocation": "thr_combo32",
+    "job": "J3",
+    "max_ms": 170.21024180576205,
+    "min_ms": 170.09872803464532,
+    "n_reps": 3,
+    "p50_ms": 170.15169304795563,
+    "speedup_vs_b0": 2.1635398675310404
+   },
+   "p1": {
+    "invocation": "thr_p1",
+    "job": "J2",
+    "max_ms": 223.84266159497201,
+    "min_ms": 223.47999108023942,
+    "n_reps": 3,
+    "p50_ms": 223.832453135401,
+    "speedup_vs_b0": 1.6446675461063127
+   },
+   "p1f32": {
+    "invocation": "thr_p1f32",
+    "job": "J3",
+    "max_ms": 223.1250803451985,
+    "min_ms": 221.98216756805778,
+    "n_reps": 3,
+    "p50_ms": 222.06139005720615,
+    "speedup_vs_b0": 1.6577846844168664
+   },
+   "p3": {
+    "invocation": "thr_p3",
+    "job": "J3",
+    "max_ms": 224.84339028596878,
+    "min_ms": 222.3269825335592,
+    "n_reps": 3,
+    "p50_ms": 223.45696622505784,
+    "speedup_vs_b0": 1.6474311705565219
+   },
+   "p4": {
+    "invocation": "thr_p4",
+    "job": "J3",
+    "max_ms": 338.702478678897,
+    "min_ms": 337.3626824468374,
+    "n_reps": 3,
+    "p50_ms": 337.98513002693653,
+    "speedup_vs_b0": 1.089189845150339
+   }
+  },
+  "NVIDIA H200": {
+   "b0": {
+    "invocation": "thr_b0",
+    "job": "M2",
+    "max_ms": 405.2650169469416,
+    "min_ms": 394.14484798908234,
+    "n_reps": 3,
+    "p50_ms": 396.15238667465746,
+    "speedup_vs_b0": 1.0
+   },
+   "b2": {
+    "invocation": "thr_b2",
+    "job": "M2",
+    "max_ms": 190.39131444878876,
+    "min_ms": 188.36130504496396,
+    "n_reps": 3,
+    "p50_ms": 189.76869736798108,
+    "speedup_vs_b0": 2.0875539125743017
+   },
+   "combo": {
+    "invocation": "thr_combo",
+    "job": "M2",
+    "max_ms": 163.15903002396226,
+    "min_ms": 162.32079593464732,
+    "n_reps": 3,
+    "p50_ms": 162.3510872013867,
+    "speedup_vs_b0": 2.440096912829752
+   },
+   "p1": {
+    "invocation": "thr_p1",
+    "job": "M2",
+    "max_ms": 229.846608126536,
+    "min_ms": 227.9890705831349,
+    "n_reps": 3,
+    "p50_ms": 228.29139255918562,
+    "speedup_vs_b0": 1.7352926986590311
+   },
+   "p3": {
+    "invocation": "thr_p3",
+    "job": "M2",
+    "max_ms": 268.6689095571637,
+    "min_ms": 248.07870341464877,
+    "n_reps": 3,
+    "p50_ms": 265.3310648165643,
+    "speedup_vs_b0": 1.493049398299954
+   },
+   "p4": {
+    "invocation": "thr_p4",
+    "job": "M2",
+    "max_ms": 376.8848795443773,
+    "min_ms": 376.04398955591023,
+    "n_reps": 3,
+    "p50_ms": 376.87884154729545,
+    "speedup_vs_b0": 1.0511398969712216
+   }
+  }
+ },
+ "tiers": {
+  "portable": {
+   "counts": {
+    "T1": 9,
+    "T3": 2
+   },
+   "n_presets": 11,
+   "presets": {
+    "T1": [
+     "b0",
+     "b1",
+     "b2",
+     "b3",
+     "b3fma",
+     "p1",
+     "p3",
+     "p4",
+     "combo"
+    ],
+    "T3": [
+     "p1f32",
+     "combo32"
+    ]
+   }
+  },
+  "serial_host": {
+   "counts": {
+    "T1": 9,
+    "T3": 2
+   },
+   "n_presets": 11,
+   "presets": {
+    "T1": [
+     "b0",
+     "b1",
+     "b2",
+     "b3",
+     "b3fma",
+     "p1",
+     "p3",
+     "p4",
+     "combo"
+    ],
+    "T3": [
+     "p1f32",
+     "combo32"
+    ]
+   }
+  }
+ },
+ "xgpu_tiers": [
+  {
+   "gpus": "NVIDIA GeForce RTX 4090 vs NVIDIA GeForce RTX 3060 Laptop GPU",
+   "n_diff_input": 96,
+   "recipe": "b0",
+   "tier": "T3"
+  },
+  {
+   "gpus": "NVIDIA GeForce RTX 4090 vs NVIDIA GeForce RTX 3060 Laptop GPU",
+   "n_diff_input": 0,
+   "recipe": "portable",
+   "tier": "T1"
+  },
+  {
+   "gpus": "NVIDIA GeForce RTX 4090 vs NVIDIA H200",
+   "n_diff_input": 0,
+   "recipe": "b0",
+   "tier": "T1"
+  },
+  {
+   "gpus": "NVIDIA GeForce RTX 4090 vs NVIDIA H200",
+   "n_diff_input": 0,
+   "recipe": "portable",
+   "tier": "T1"
+  },
+  {
+   "gpus": "NVIDIA H200 vs NVIDIA GeForce RTX 3060 Laptop GPU",
+   "n_diff_input": 96,
+   "recipe": "b0",
+   "tier": "T3"
+  },
+  {
+   "gpus": "NVIDIA H200 vs NVIDIA GeForce RTX 3060 Laptop GPU",
+   "n_diff_input": 0,
+   "recipe": "portable",
+   "tier": "T1"
+  }
+ ]
+}

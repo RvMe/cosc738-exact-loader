@@ -1,0 +1,12 @@
+stage,entries,differ
+roi_hu,16,0
+world64,32,0
+grid32,32,0
+valid,32,0
+hu_resampled,32,0
+lesion_w64,16,16
+hu_lesion,32,0
+noise,64,64
+view_hu,64,64
+input,16,16
+target,16,0
