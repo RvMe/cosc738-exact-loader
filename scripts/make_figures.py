@@ -26,8 +26,13 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import sys
 from pathlib import Path
+
+# The embedded font subsets carry a 'head' table timestamp written by fontTools at save time; a fixed SOURCE_DATE_EPOCH
+# (2026-01-01 UTC) makes the PDFs byte-reproducible across runs on the same machine and font set.
+os.environ["SOURCE_DATE_EPOCH"] = "1767225600"
 
 import matplotlib
 
